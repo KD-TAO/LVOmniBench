@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="28" viewBox="0 0 146 28" role="img" aria-label="WebPage: Live">
+  <title>WebPage: Live</title>
+  <path fill="#555" d="M0 0h94v28H0z"/>
+  <path fill="#8b24f2" d="M94 0h52v28H94z"/>
+  <g fill="none" stroke="#fff" stroke-width="1.2">
+    <circle cx="15" cy="14" r="6"/>
+    <ellipse cx="15" cy="14" rx="2.8" ry="6"/>
+    <path d="M9 14h12"/>
+  </g>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" text-anchor="middle" letter-spacing="1">
+    <text x="56" y="18">WEBPAGE</text>
+    <text x="120" y="18" font-weight="700">LIVE</text>
+  </g>
+</svg>

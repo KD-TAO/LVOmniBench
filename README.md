@@ -6,12 +6,11 @@
 
 <h1>LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs</h1>
 
-![AVQA](https://img.shields.io/badge/Task-AudioVideo--QA-red) 
-![Long-Video](https://img.shields.io/badge/Task-LongVideo--Understanding-red) 
-![LVOmniBench](https://img.shields.io/badge/Dataset-LVOmniBench-blue)
-![Gemini](https://img.shields.io/badge/Model-Gemini-green) 
-
-<font size=7><div align='center' > [[Project Page](https://kd-tao.github.io/LVOmniBench/)] [[Paper](https://arxiv.org/abs/2603.19217)] [[Dataset](https://huggingface.co/datasets/KD-TAO/LVOmniBench)]  </div></font>
+<p align="center">
+  <a href="https://kd-tao.github.io/LVOmniBench/"><img src="asset/badge-webpage.svg" alt="WebPage: Live" height="28"></a>
+  <a href="https://arxiv.org/abs/2603.19217"><img src="asset/badge-paper.svg" alt="Paper: arXiv" height="28"></a>
+  <a href="https://huggingface.co/datasets/KD-TAO/LVOmniBench"><img src="asset/badge-dataset.svg" alt="Dataset: Hugging Face" height="28"></a>
+</p>
 
 LVOmniBench is a new audio-visual understanding evaluation benchmark in long-form audio-video inputs. 🌟
 
