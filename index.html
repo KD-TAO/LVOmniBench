@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="description" content="LVOmniBench">
+    <meta name="description" content="LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs">
     <meta name="keywords" content="LVOmniBench, OmniLLM, Audio-Video Understanding, Long-Video, Benchmark, AI, Multimodal">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LVOmniBench</title>
@@ -11,17 +11,12 @@
 
     <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
     <link rel="stylesheet" href="./static/css/bulma.min.css">
-    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
     <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
-    
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
     <script defer src="./static/js/fontawesome.all.min.js"></script>
-    <script src="./static/js/bulma-carousel.min.js"></script>
-    <script src="./static/js/bulma-slider.min.js"></script>
-    <script src="./static/js/index.js"></script>
+    <script defer src="./static/js/index.js"></script>
 
     <style>
       :root {
@@ -35,6 +30,13 @@
       body {
         color: #333333;
         background-color: #ffffff;
+        line-height: 1.65;
+      }
+
+      .page-container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
 
       .title, .subtitle {
@@ -46,438 +48,874 @@
       }
 
       @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
+        from { opacity: 0; transform: translateY(16px); }
         to { opacity: 1; transform: translateY(0); }
       }
       .fade-in-up {
-        animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation: fadeInUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
       }
-      .delay-1 { animation-delay: 0.1s; }
-      .delay-2 { animation-delay: 0.2s; }
-      .delay-3 { animation-delay: 0.3s; }
+      .delay-1 { animation-delay: 0.08s; }
+      .delay-2 { animation-delay: 0.16s; }
+      .delay-3 { animation-delay: 0.24s; }
 
-      .box {
-        box-shadow: none !important;
-        border: 1px solid var(--theme-light);
-        border-radius: 8px;
+      /* Hero */
+      .hero-header .hero-body {
+        padding: 3.25rem 0 2rem;
+      }
+
+      .publication-title {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3em;
+        margin-bottom: 0.9rem !important;
+        line-height: 1.15;
+      }
+
+      .publication-title img {
+        width: 1.45em;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      .publication-subtitle {
+        max-width: 820px;
+        margin: 0 auto 1.4rem !important;
+        line-height: 1.35 !important;
+      }
+
+      .publication-authors {
+        line-height: 1.8;
+      }
+
+      .publication-authors sup {
+        font-size: 0.68em;
+        margin-left: 1px;
+      }
+
+      .publication-team {
+        margin-top: 0.75rem;
+        margin-bottom: 1.5rem;
+        color: var(--theme-dark);
       }
 
       .button.is-dark {
         background-color: var(--theme-dark);
-        color: white;
+        color: #ffffff;
         border: none;
         box-shadow: none !important;
-        transition: background-color 0.2s ease;
-      }
-      .button.is-dark:hover {
-        background-color: var(--theme-darker);
-        color: white;
+        padding-left: 1.25em;
+        padding-right: 1.25em;
+        transition: background-color 0.2s ease, transform 0.15s ease;
       }
 
-      .table-wrapper {
-        box-shadow: none;
-        overflow: hidden;
-        margin-top: 20px;
-        background: #fff;
+      .button.is-dark:hover {
+        background-color: var(--theme-darker);
+        color: #ffffff;
+        transform: translateY(-1px);
       }
-      .table {
+
+      .button.is-dark .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Teaser */
+      .teaser-section {
+        padding: 0.5rem 0 2.5rem;
+      }
+
+      .teaser-figure {
+        margin: 0;
+      }
+
+      .teaser-figure img {
         width: 100%;
-        border-collapse: collapse;
-        font-size: 1.05rem; 
+        height: auto;
+        display: block;
+        border-radius: 8px;
       }
-      .table thead th {
-        background-color: var(--theme-lighter); 
-        color: #665f5d;
+
+      .figure-caption {
+        margin-top: 0.9rem;
+        color: #666666;
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      /* Content sections */
+      .content-section {
+        padding: 2.25rem 0;
+      }
+
+      .section-heading {
+        text-align: center;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .news-box {
+        background: var(--theme-lighter);
+        padding: 18px 22px;
+        border-radius: 10px;
+        border: 1px solid var(--theme-light);
+        border-left: 4px solid var(--theme-base);
+        color: var(--theme-darker);
+        margin-bottom: 2.75rem;
+      }
+
+      .news-box p {
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      .intro-prose {
+        font-size: 1.03rem;
+        line-height: 1.78;
+        color: #3a3533;
+      }
+
+      .intro-prose p {
+        margin-bottom: 1.1rem;
+      }
+
+      .method-figure {
+        margin-top: 1.75rem;
+        text-align: center;
+      }
+
+      .method-figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+      }
+
+      /* Divider banner */
+      .section-banner {
+        border-top: 1px solid #eae4e1;
+        border-bottom: 1px solid #eae4e1;
+        margin: 1rem 0 0;
+      }
+
+      .section-banner .hero-body {
+        padding: 2rem 24px;
+      }
+
+      .section-banner .title {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45em;
+        margin-bottom: 0 !important;
+      }
+
+      /* Results stack */
+      .results-block {
+        margin-bottom: 3.5rem;
+      }
+
+      .results-block:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Leaderboard table */
+      .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: #ffffff;
+        border: 1px solid var(--theme-light);
+        border-radius: 10px;
+      }
+
+      .leaderboard-table {
+        width: 100%;
+        min-width: 780px;
+        border-collapse: collapse;
+        border: none;
+        margin: 0;
+        font-size: 0.96rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .leaderboard-table thead th {
+        background-color: var(--theme-lighter);
+        color: #5c5452;
         text-align: center;
         vertical-align: middle;
-        padding: 18px 10px;
+        padding: 11px 10px;
         font-weight: 600;
         border: none;
-        border-bottom: 2px solid #e2dbd8; 
+        border-bottom: 1px solid #e6dfdc;
+        white-space: nowrap;
       }
-      .table thead th:nth-child(2) {
+
+      .leaderboard-table thead tr.group-header th {
+        font-size: 0.84rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--theme-dark);
+        padding: 9px 10px 7px;
+      }
+
+      .leaderboard-table thead tr.sub-header-row th {
+        border-bottom: 2px solid var(--theme-light);
+        padding: 8px 10px 11px;
+        font-size: 0.9rem;
+      }
+
+      .leaderboard-table thead th.col-model-header {
         text-align: left;
+        padding-left: 16px;
       }
-      .table tbody td {
+
+      .leaderboard-table thead th.group-divider,
+      .leaderboard-table tbody td.group-divider {
+        border-left: 1px solid #ece6e3;
+      }
+
+      .leaderboard-table tbody td {
         text-align: center;
         vertical-align: middle;
         border: none;
-        border-bottom: 1px solid #f0eeed; 
-        padding: 16px 10px;
-        color: #444;
-        transition: background-color 0.2s ease;
+        border-bottom: 1px solid #f0eeed;
+        padding: 13px 10px;
+        color: #444444;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
       }
-      .table tbody tr:hover td {
-        background-color: #fcfbfb;
+
+      .leaderboard-table tbody tr:last-child td {
+        border-bottom: none;
       }
-      
+
+      .leaderboard-table tbody tr:hover td {
+        background-color: #faf8f7;
+      }
+
       .col-rank {
         font-weight: 600;
-        color: #999;
+        color: #9a928f;
+        width: 48px;
       }
+
+      .col-rank.is-top {
+        color: var(--theme-darker);
+        font-weight: 700;
+      }
+
       .col-model {
         text-align: left !important;
-        padding-left: 10px;
+        padding-left: 16px !important;
       }
+
       .model-name {
         font-weight: 600;
         color: var(--theme-darker);
-        display: block;
       }
-      .model-org {
-        display: none !important; /* 隐藏unit/organization */
+
+      .modality-pill {
+        display: inline-block;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        background-color: var(--theme-lighter);
+        color: var(--theme-darker);
+        border: 1px solid #e4dcd9;
       }
+
       .col-avg {
         font-weight: 700;
-        color: var(--theme-dark); 
-        font-size: 1.1rem;
+        color: var(--theme-dark);
+        font-size: 1rem;
+      }
+
+      /* Dataset Statistics Carousel */
+      .lv-carousel {
+        position: relative;
+      }
+
+      .lv-carousel-viewport {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--theme-light);
+        border-radius: 10px;
+        background: #ffffff;
+      }
+
+      .lv-carousel-track {
+        display: flex;
+        transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        will-change: transform;
+      }
+
+      .lv-carousel-slide {
+        min-width: 100%;
+        box-sizing: border-box;
+        padding: 28px 56px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lv-carousel-slide img {
+        width: 100%;
+        max-width: 860px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .lv-carousel-slide p {
+        margin: 16px 0 0;
+        color: #555555;
+        font-size: 0.96rem;
+      }
+
+      .lv-carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 1px solid var(--theme-light);
+        color: var(--theme-darker);
+        box-shadow: 0 2px 8px rgba(74, 66, 64, 0.1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .lv-carousel-btn:hover {
+        background-color: var(--theme-lighter);
+        border-color: var(--theme-base);
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .lv-carousel-prev {
+        left: 14px;
+      }
+
+      .lv-carousel-next {
+        right: 14px;
+      }
+
+      .lv-carousel-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .lv-carousel-dot {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: var(--theme-light);
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .lv-carousel-dot.is-active,
+      .lv-carousel-dot:hover {
+        background-color: var(--theme-dark);
+        transform: scale(1.2);
+      }
+
+      /* Performance Across Tasks */
+      .tasks-figure-card {
+        text-align: center;
+      }
+
+      .tasks-figure-card img {
+        width: 100%;
+        max-width: 940px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+
+      /* BibTeX Citation */
+      .citation-section {
+        padding: 1.75rem 0 3.5rem;
+      }
+
+      .citation-card {
+        position: relative;
+        background-color: var(--theme-lighter);
+        border: 1px solid var(--theme-light);
+        border-left: 4px solid var(--theme-base);
+        border-radius: 10px;
+        padding: 20px 24px 22px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .citation-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 4px;
+      }
+
+      .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        color: var(--theme-darker);
+        border: 1px solid var(--theme-light);
+        border-radius: 6px;
+        padding: 4px 11px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .copy-btn:hover {
+        background-color: var(--theme-dark);
+        border-color: var(--theme-dark);
+        color: #ffffff;
+      }
+
+      .copy-btn.is-copied {
+        background-color: var(--theme-darker);
+        border-color: var(--theme-darker);
+        color: #ffffff;
+      }
+
+      .citation-card pre {
+        background: transparent;
+        color: var(--theme-darker);
+        font-size: 0.89rem;
+        line-height: 1.65;
+        border: none;
+        padding: 0;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-x: auto;
+      }
+
+      .citation-card code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+
+      /* Footer */
+      .site-footer {
+        background-color: var(--theme-lighter);
+        border-top: 1px solid #eae4e1;
+        padding: 2.25rem 0;
+        margin-top: 1.5rem;
+        color: var(--theme-darker);
+        font-size: 0.94rem;
+      }
+
+      .site-footer a {
+        color: var(--theme-dark);
+        font-weight: 700;
+      }
+
+      .site-footer a:hover {
+        color: var(--theme-darker);
+        text-decoration: underline;
+      }
+
+      /* Mobile responsiveness */
+      @media screen and (max-width: 768px) {
+        .page-container {
+          padding: 0 16px;
+        }
+
+        .hero-header .hero-body {
+          padding: 2rem 0 1.25rem;
+        }
+
+        .publication-title.is-1 {
+          font-size: 2rem !important;
+        }
+
+        .publication-subtitle.is-3 {
+          font-size: 1.25rem !important;
+        }
+
+        .publication-authors.is-size-5 {
+          font-size: 0.96rem !important;
+          line-height: 1.75;
+        }
+
+        .publication-authors .author-break {
+          display: none;
+        }
+
+        .publication-links {
+          gap: 10px 12px;
+        }
+
+        .section-banner .title.is-2 {
+          font-size: 1.45rem !important;
+        }
+
+        .section-heading.is-3 {
+          font-size: 1.4rem !important;
+        }
+
+        .news-box {
+          padding: 15px 16px;
+          margin-bottom: 2rem;
+        }
+
+        .lv-carousel-slide {
+          padding: 18px 36px 16px;
+        }
+
+        .lv-carousel-btn {
+          width: 30px;
+          height: 30px;
+          font-size: 0.8rem;
+        }
+
+        .lv-carousel-prev {
+          left: 6px;
+        }
+
+        .lv-carousel-next {
+          right: 6px;
+        }
+
+        .citation-card {
+          padding: 16px;
+        }
+
+        .citation-card pre {
+          font-size: 0.82rem;
+        }
       }
     </style>
   </head>
   <body>
 
-    <section class="hero fade-in-up">
+    <section class="hero hero-header fade-in-up">
       <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title is-bold">
-                <img src="./asset/logo.png" style="width:1.5em;vertical-align: middle" alt="Logo"/>
-                <span class="mmmu" style="vertical-align: middle">LVOmniBench</span>
-              </h1>
-              <h2 class="subtitle is-3 publication-subtitle">
-                <b>Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs</b>
-              </h2>
-              <div class="is-size-5 publication-authors">
-                <span class="author-block"><a href="https://kd-tao.github.io/" target="_blank" rel="noopener">Keda Tao†</a>,</span>
-                <span class="author-block"><a href="https://pillor9.github.io/" target="_blank" rel="noopener">Yuhua Zheng†</a>,</span>
-                <span class="author-block"><a href="https://jiaxu0123.github.io/jiaxu/" target="_blank" rel="noopener">Jia Xu</a>,</span>
-                <span class="author-block"><a href="https://kurt232.github.io/" target="_blank" rel="noopener">Wenjie Du</a>,</span>
-                <span class="author-block"><a href="https://cokeshao.github.io/" target="_blank" rel="noopener">Kele Shao</a>,</span><br>
-                <span class="author-block"><a href="https://viridisgreen.github.io/" target="_blank" rel="noopener">Hesong Wang</a>,</span>
-                <span class="author-block"><a href="https://yige24.github.io/" target="_blank" rel="noopener">Xueyi Chen</a>,</span>
-                <span class="author-block"><a href="https://jinxins.github.io" target="_blank" rel="noopener">Xin Jin</a>,</span>
-                <span class="author-block"><a href="https://alrightlone.github.io/" target="_blank" rel="noopener">Junhan Zhu</a>,</span>
-                <span class="author-block">Bohan Yu,</span><br>
-                <span class="author-block">Weiqiang Wang,</span>
-                <span class="author-block">Jian Liu,</span>
-                <span class="author-block"><a href="https://canqin.tech/" target="_blank" rel="noopener">Can Qin</a>,</span>
-                <span class="author-block"><a href="https://yulunzhang.com/" target="_blank" rel="noopener">Yulun Zhang</a>,</span>
-                <span class="author-block"><a href="https://faculty.ucmerced.edu/mhyang/" target="_blank" rel="noopener">Ming-Hsuan Yang</a>,</span>
-                <span class="author-block"><a href="https://huanwang.tech/" target="_blank" rel="noopener">Huan Wang*</a></span>
-              </div>
+        <div class="page-container has-text-centered">
+          <h1 class="title is-1 publication-title is-bold">
+            <img src="./asset/logo.png" alt="LVOmniBench Logo">
+            <span class="mmmu">LVOmniBench</span>
+          </h1>
+          <h2 class="subtitle is-3 publication-subtitle">
+            <b>Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs</b>
+          </h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://kd-tao.github.io/" target="_blank" rel="noopener noreferrer">Keda Tao</a><sup>†</sup>,</span>
+            <span class="author-block"><a href="https://pillor9.github.io/" target="_blank" rel="noopener noreferrer">Yuhua Zheng</a><sup>†</sup>,</span>
+            <span class="author-block"><a href="https://jiaxu0123.github.io/jiaxu/" target="_blank" rel="noopener noreferrer">Jia Xu</a>,</span>
+            <span class="author-block"><a href="https://kurt232.github.io/" target="_blank" rel="noopener noreferrer">Wenjie Du</a>,</span>
+            <span class="author-block"><a href="https://cokeshao.github.io/" target="_blank" rel="noopener noreferrer">Kele Shao</a>,</span><br class="author-break">
+            <span class="author-block"><a href="https://viridisgreen.github.io/" target="_blank" rel="noopener noreferrer">Hesong Wang</a>,</span>
+            <span class="author-block"><a href="https://yige24.github.io/" target="_blank" rel="noopener noreferrer">Xueyi Chen</a>,</span>
+            <span class="author-block"><a href="https://jinxins.github.io" target="_blank" rel="noopener noreferrer">Xin Jin</a>,</span>
+            <span class="author-block"><a href="https://alrightlone.github.io/" target="_blank" rel="noopener noreferrer">Junhan Zhu</a>,</span>
+            <span class="author-block">Bohan Yu,</span><br class="author-break">
+            <span class="author-block">Weiqiang Wang,</span>
+            <span class="author-block">Jian Liu,</span>
+            <span class="author-block"><a href="https://canqin.tech/" target="_blank" rel="noopener noreferrer">Can Qin</a>,</span>
+            <span class="author-block"><a href="https://huanwang.tech/" target="_blank" rel="noopener noreferrer">Huan Wang</a><sup>*</sup></span>
+          </div>
 
-              <br>
-              <div class="is-size-5 publication-authors" style="color: var(--theme-dark);">
-                <span class="author-block"><b>LVOmniBench Team</b></span><br>
-              </div>
+          <div class="is-size-5 publication-authors publication-team">
+            <span class="author-block"><b>LVOmniBench Team</b></span>
+          </div>
 
-              <div class="column has-text-centered">
-                <div class="publication-links" style="display: flex; justify-content: center; gap: 22px;">
-                  <span class="link-block">
-                    <a href="https://arxiv.org/abs/2603.19217" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                      <span>Paper</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="https://huggingface.co/datasets/KD-TAO/LVOmniBench" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon" style="font-size:18px">🤗</span>
-                      <span>Dataset</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="https://github.com/KD-TAO/LVOmniBench" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon"><i class="fab fa-github"></i></span>
-                      <span>Github</span>
-                    </a>
-                  </span>
-                  <span class="link-block">
-                    <a href="#leaderboard" class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon has-text-white">🔥</span>
-                      <span>Leaderboard</span>
-                    </a>
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://arxiv.org/abs/2603.19217" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://huggingface.co/datasets/KD-TAO/LVOmniBench" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon" style="font-size:17px">🤗</span>
+                <span>Dataset</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/KD-TAO/LVOmniBench" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>GitHub</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#leaderboard" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon has-text-white">🔥</span>
+                <span>Leaderboard</span>
+              </a>
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="hero teaser fade-in-up delay-1">
-      <div class="container is-max-desktop has-text-centered">
-        <img src="./asset/teaser_case_00.png" alt="LVOmniBench Teaser">
-        <p style="margin-top: 20px; color: #555;">Examples of the LVOmniBench dataset.</p>
+    <section class="teaser-section teaser fade-in-up delay-1">
+      <div class="page-container">
+        <figure class="teaser-figure">
+          <img src="./asset/teaser_case_00.png" alt="LVOmniBench Teaser">
+          <figcaption class="figure-caption">Examples of the LVOmniBench dataset.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section fade-in-up delay-2">
-      <div class="container" style="margin-bottom: 2vh;">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">🔔 News</h2>
-            <div class="content has-text-justified" style="background: var(--theme-lighter); padding: 20px; border-radius: 8px; border-left: 4px solid var(--theme-base);">
-              <p style="margin: 0; color: var(--theme-darker);">
-                <b>🌟 [2026.03.19] We are very proud to launch LVOmniBench, the pioneering comprehensive evaluation benchmark of OmniLLMs in Long Audio-Video Understanding Evaluation!</b>
-              </p>
-            </div>
-            
-            <br>
-            <h2 class="title is-3">Introduction</h2>
-            <div class="content has-text-justified">
-              <p>
-                Recent advancements in omnimodal large language models (OmniLLMs) have significantly improved the comprehension of audio and video inputs. However, current evaluations primarily focus on short audio and video clips ranging from 10 seconds to 5 minutes, failing to reflect the demands of real-world applications, where videos typically run for tens of minutes.
-              </p>
-              <p>
-                To address this critical gap, we introduce <b>LVOmniBench</b>, a new benchmark designed specifically for the cross-modal comprehension of long-form audio and video. We curated a diverse collection of long videos, with durations ranging from <b>10 to 90 minutes</b> and an average duration of <b>2,069s</b>. This dataset comprises 275 high-quality videos and <b>1,014 manually constructed QA pairs</b> explicitly designed to require joint reasoning across both audio and visual modalities.
-              </p>
-              <img src="./asset/method.png" alt="Question Distribution" width="100%">
-            </div>
-          </div>
+    <section class="content-section fade-in-up delay-2">
+      <div class="page-container">
+        <h2 class="title is-3 section-heading">🔔 News</h2>
+        <div class="news-box">
+          <p>
+            <b>🌟 [2026.03.19] We are very proud to launch LVOmniBench, the pioneering comprehensive evaluation benchmark of OmniLLMs in Long Audio-Video Understanding Evaluation!</b>
+          </p>
+        </div>
+
+        <h2 class="title is-3 section-heading">Introduction</h2>
+        <div class="intro-prose has-text-justified">
+          <p>
+            Recent advancements in omnimodal large language models (OmniLLMs) have significantly improved the comprehension of audio and video inputs. However, current evaluations primarily focus on short audio and video clips ranging from 10 seconds to 5 minutes, failing to reflect the demands of real-world applications, where videos typically run for tens of minutes.
+          </p>
+          <p>
+            To address this critical gap, we introduce <b>LVOmniBench</b>, a new benchmark designed specifically for the cross-modal comprehension of long-form audio and video. We curated a diverse collection of long videos, with durations ranging from <b>10 to 90 minutes</b> and an average duration of <b>2,069s</b>. This dataset comprises 275 high-quality videos and <b>1,014 manually constructed QA pairs</b> explicitly designed to require joint reasoning across both audio and visual modalities.
+          </p>
+        </div>
+        <div class="method-figure">
+          <img src="./asset/method.png" alt="LVOmniBench Construction Pipeline">
         </div>
       </div>
     </section>
 
-    <section class="hero is-light is-small fade-in-up delay-3">
+    <section class="hero is-light is-small section-banner fade-in-up delay-3">
       <div class="hero-body has-text-centered">
-        <h1 class="title is-2 mmmu" style="color: var(--theme-darker);">
-          <i class="fas fa-chart-pie" style="margin-right: 15px; color: var(--theme-base);"></i>
-          Benchmark Statistics & Results
-        </h1>
+        <h2 class="title is-2 mmmu">
+          <i class="fas fa-chart-pie" style="color: var(--theme-base);"></i>
+          <span>Benchmark Statistics &amp; Results</span>
+        </h2>
       </div>
     </section>
 
-    <section class="section fade-in-up delay-3">
-      <div class="container">
-        
-        <div class="columns is-centered m-6">
+    <section class="content-section fade-in-up delay-3">
+      <div class="page-container">
 
-        
-          <div class="column is-full has-text-centered content">
-            <h2 class="title is-3" id="leaderboard">
-              <i class="fa-solid fa-trophy" style="color: var(--theme-base); margin-right: 10px;"></i>Leaderboard
-            </h2>
-            
-            <div class="table-wrapper">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Model</th>
-                    <th>Modality</th>
-                    <th>Low</th>
-                    <th>Medium</th>
-                    <th>High</th>
-                    <th>Understanding</th>
-                    <th>Perception</th>
-                    <th>Inference</th>
-                    <th>Logical</th>
-                    <th>Avg.</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="col-rank">1</td>
-                    <td class="col-model">
-                      <span class="model-name">Gemini-3.0-Pro</span>
-                      <!-- <span class="model-org">Google</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>79.3</td><td>68.1</td><td>45.0</td><td>73.3</td><td>60.1</td><td>65.4</td><td>67.5</td>
-                    <td class="col-avg">65.8</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">2</td>
-                    <td class="col-model">
-                      <span class="model-name">Gemini-3.0-Flash</span>
-                      <!-- <span class="model-org">Google</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>76.6</td><td>63.0</td><td>31.0</td><td>67.7</td><td>54.7</td><td>60.6</td><td>51.8</td>
-                    <td class="col-avg">59.0</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">3</td>
-                    <td class="col-model">
-                      <span class="model-name">Gemini-3.0-Flash</span>
-                      <!-- <span class="model-org">Google</span> -->
-                    </td>
-                    <td>V</td>
-                    <td>55.6</td><td>49.3</td><td>30.6</td><td>51.4</td><td>42.9</td><td>42.3</td><td>48.5</td>
-                    <td class="col-avg">46.2</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">4</td>
-                    <td class="col-model">
-                      <span class="model-name">Gemini-2.0-Flash</span>
-                      <!-- <span class="model-org">Google</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>57.0</td><td>48.9</td><td>29.8</td><td>41.4</td><td>38.5</td><td>49.1</td><td>42.1</td>
-                    <td class="col-avg">42.9</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">5</td>
-                    <td class="col-model">
-                      <span class="model-name">Qwen3-VL-30B</span>
-                      <!-- <span class="model-org">Alibaba</span> -->
-                    </td>
-                    <td>V</td>
-                    <td>42.9</td><td>35.2</td><td>30.1</td><td>37.4</td><td>39.9</td><td>32.5</td><td>30.9</td>
-                    <td class="col-avg">36.3</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">6</td>
-                    <td class="col-model">
-                      <span class="model-name">Qwen3-Omni-30B</span>
-                      <!-- <span class="model-org">Alibaba</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>41.0</td><td>36.3</td><td>28.6</td><td>33.0</td><td>35.8</td><td>40.5</td><td>29.1</td>
-                    <td class="col-avg">35.8</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">7</td>
-                    <td class="col-model">
-                      <span class="model-name">Qwen3-VL-8B</span>
-                      <!-- <span class="model-org">Alibaba</span> -->
-                    </td>
-                    <td>V</td>
-                    <td>37.1</td><td>36.5</td><td>32.1</td><td>32.2</td><td>37.1</td><td>36.7</td><td>34.6</td>
-                    <td class="col-avg">35.6</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">8</td>
-                    <td class="col-model">
-                      <span class="model-name">MiniCPM-o 4.5</span>
-                      <!-- <span class="model-org">OpenBMB</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>43.4</td><td>34.1</td><td>25.1</td><td>35.7</td><td>31.9</td><td>39.1</td><td>32.7</td>
-                    <td class="col-avg">34.8</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">9</td>
-                    <td class="col-model">
-                      <span class="model-name">Ming-Omni-2.0-100B</span>
-                      <!-- <span class="model-org">Open-source</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>41.3</td><td>32.9</td><td>29.3</td><td>30.0</td><td>36.5</td><td>33.9</td><td>39.1</td>
-                    <td class="col-avg">34.6</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">10</td>
-                    <td class="col-model">
-                      <span class="model-name">video-SALMONN 2+ 7B</span>
-                      <!-- <span class="model-org">Tsinghua University</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>40.9</td><td>30.2</td><td>26.7</td><td>30.0</td><td>36.3</td><td>30.3</td><td>31.8</td>
-                    <td class="col-avg">32.7</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">11</td>
-                    <td class="col-model">
-                      <span class="model-name">Qwen2.5-Omni-7B</span>
-                      <!-- <span class="model-org">Alibaba</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>37.7</td><td>29.9</td><td>28.3</td><td>29.1</td><td>34.9</td><td>31.8</td><td>28.2</td>
-                    <td class="col-avg">32.0</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">12</td>
-                    <td class="col-model">
-                      <span class="model-name">VideoLLaMA2-7B</span>
-                      <!-- <span class="model-org">DAMO Academy</span> -->
-                    </td>
-                    <td>A + V</td>
-                    <td>27.0</td><td>26.8</td><td>28.2</td><td>23.9</td><td>28.2</td><td>29.4</td><td>24.6</td>
-                    <td class="col-avg">27.2</td>
-                  </tr>
-                  <tr>
-                    <td class="col-rank">13</td>
-                    <td class="col-model">
-                      <span class="model-name">Qwen2-Audio</span>
-                      <!-- <span class="model-org">Alibaba</span> -->
-                    </td>
-                    <td>A</td>
-                    <td>27.0</td><td>25.2</td><td>21.2</td><td>25.2</td><td>22.0</td><td>26.3</td><td>29.1</td>
-                    <td class="col-avg">24.7</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+        <div class="results-block">
+          <h2 class="title is-3 section-heading" id="leaderboard">
+            <i class="fas fa-trophy" style="color: var(--theme-base); margin-right: 10px;"></i>Leaderboard
+          </h2>
 
-          
-        </div>
-
-        <div class="columns is-centered m-6">
-          <div class="column is-full has-text-centered content">
-            <h2 class="title is-3">Dataset Statistics</h2>
-            
-            <div class="carousel results-carousel">
-              <div class="box m-5">
-                <div class="content has-text-centered">
-                  <img src="./asset/video.png" alt="Video Distribution" width="90%"/>
-                  <p style="margin-top: 15px;">Distribution of videos in LVOmniBench spanning diverse fine-grained subcategories and durations.</p>
-                </div>
-              </div>
-              <div class="box m-5">
-                <div class="content has-text-centered">
-                  <img src="./asset/question_bar_00.png" alt="Question Distribution" width="90%"/>
-                  <p style="margin-top: 15px;">Distribution of question types, difficulty levels, and audio types.</p>
-                </div>
-              </div>
-            </div>
-            
+          <div class="table-wrapper">
+            <table class="leaderboard-table">
+              <thead>
+                <tr class="group-header">
+                  <th rowspan="2">#</th>
+                  <th rowspan="2" class="col-model-header">Model</th>
+                  <th rowspan="2">Modality</th>
+                  <th colspan="3" class="group-divider">Difficulty</th>
+                  <th colspan="4" class="group-divider">Task Type</th>
+                  <th rowspan="2" class="group-divider">Avg.</th>
+                </tr>
+                <tr class="sub-header-row">
+                  <th class="group-divider">Low</th>
+                  <th>Medium</th>
+                  <th>High</th>
+                  <th class="group-divider">Understanding</th>
+                  <th>Perception</th>
+                  <th>Inference</th>
+                  <th>Logical</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-rank is-top">1</td>
+                  <td class="col-model"><span class="model-name">Gemini-3.0-Pro</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">79.3</td><td>68.1</td><td>45.0</td>
+                  <td class="group-divider">73.3</td><td>60.1</td><td>65.4</td><td>67.5</td>
+                  <td class="col-avg group-divider">65.8</td>
+                </tr>
+                <tr>
+                  <td class="col-rank is-top">2</td>
+                  <td class="col-model"><span class="model-name">Gemini-3.0-Flash</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">76.6</td><td>63.0</td><td>31.0</td>
+                  <td class="group-divider">67.7</td><td>54.7</td><td>60.6</td><td>51.8</td>
+                  <td class="col-avg group-divider">59.0</td>
+                </tr>
+                <tr>
+                  <td class="col-rank is-top">3</td>
+                  <td class="col-model"><span class="model-name">Gemini-3.0-Flash</span></td>
+                  <td><span class="modality-pill">V</span></td>
+                  <td class="group-divider">55.6</td><td>49.3</td><td>30.6</td>
+                  <td class="group-divider">51.4</td><td>42.9</td><td>42.3</td><td>48.5</td>
+                  <td class="col-avg group-divider">46.2</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">4</td>
+                  <td class="col-model"><span class="model-name">Gemini-2.0-Flash</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">57.0</td><td>48.9</td><td>29.8</td>
+                  <td class="group-divider">41.4</td><td>38.5</td><td>49.1</td><td>42.1</td>
+                  <td class="col-avg group-divider">42.9</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">5</td>
+                  <td class="col-model"><span class="model-name">Qwen3-VL-30B</span></td>
+                  <td><span class="modality-pill">V</span></td>
+                  <td class="group-divider">42.9</td><td>35.2</td><td>30.1</td>
+                  <td class="group-divider">37.4</td><td>39.9</td><td>32.5</td><td>30.9</td>
+                  <td class="col-avg group-divider">36.3</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">6</td>
+                  <td class="col-model"><span class="model-name">Qwen3-Omni-30B</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">41.0</td><td>36.3</td><td>28.6</td>
+                  <td class="group-divider">33.0</td><td>35.8</td><td>40.5</td><td>29.1</td>
+                  <td class="col-avg group-divider">35.8</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">7</td>
+                  <td class="col-model"><span class="model-name">Qwen3-VL-8B</span></td>
+                  <td><span class="modality-pill">V</span></td>
+                  <td class="group-divider">37.1</td><td>36.5</td><td>32.1</td>
+                  <td class="group-divider">32.2</td><td>37.1</td><td>36.7</td><td>34.6</td>
+                  <td class="col-avg group-divider">35.6</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">8</td>
+                  <td class="col-model"><span class="model-name">MiniCPM-o 4.5</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">43.4</td><td>34.1</td><td>25.1</td>
+                  <td class="group-divider">35.7</td><td>31.9</td><td>39.1</td><td>32.7</td>
+                  <td class="col-avg group-divider">34.8</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">9</td>
+                  <td class="col-model"><span class="model-name">Ming-Omni-2.0-100B</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">41.3</td><td>32.9</td><td>29.3</td>
+                  <td class="group-divider">30.0</td><td>36.5</td><td>33.9</td><td>39.1</td>
+                  <td class="col-avg group-divider">34.6</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">10</td>
+                  <td class="col-model"><span class="model-name">video-SALMONN 2+ 7B</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">40.9</td><td>30.2</td><td>26.7</td>
+                  <td class="group-divider">30.0</td><td>36.3</td><td>30.3</td><td>31.8</td>
+                  <td class="col-avg group-divider">32.7</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">11</td>
+                  <td class="col-model"><span class="model-name">Qwen2.5-Omni-7B</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">37.7</td><td>29.9</td><td>28.3</td>
+                  <td class="group-divider">29.1</td><td>34.9</td><td>31.8</td><td>28.2</td>
+                  <td class="col-avg group-divider">32.0</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">12</td>
+                  <td class="col-model"><span class="model-name">VideoLLaMA2-7B</span></td>
+                  <td><span class="modality-pill">A + V</span></td>
+                  <td class="group-divider">27.0</td><td>26.8</td><td>28.2</td>
+                  <td class="group-divider">23.9</td><td>28.2</td><td>29.4</td><td>24.6</td>
+                  <td class="col-avg group-divider">27.2</td>
+                </tr>
+                <tr>
+                  <td class="col-rank">13</td>
+                  <td class="col-model"><span class="model-name">Qwen2-Audio</span></td>
+                  <td><span class="modality-pill">A</span></td>
+                  <td class="group-divider">27.0</td><td>25.2</td><td>21.2</td>
+                  <td class="group-divider">25.2</td><td>22.0</td><td>26.3</td><td>29.1</td>
+                  <td class="col-avg group-divider">24.7</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="columns is-centered m-6">
-          <div class="column is-full has-text-centered content">
-            <h2 class="title is-3">Performance Across Tasks</h2>
-            <div class="content has-text-justified">
+        <div class="results-block">
+          <h2 class="title is-3 section-heading">Dataset Statistics</h2>
+          <div class="lv-carousel" role="region" aria-roledescription="carousel" aria-label="Dataset Statistics">
+            <div class="lv-carousel-viewport">
+              <div class="lv-carousel-track">
+                <div class="lv-carousel-slide" aria-hidden="false">
+                  <img src="./asset/video.png" alt="Video Distribution">
+                  <p>Distribution of videos in LVOmniBench spanning diverse fine-grained subcategories and durations.</p>
+                </div>
+                <div class="lv-carousel-slide" aria-hidden="true">
+                  <img src="./asset/question_bar_00.png" alt="Question Distribution">
+                  <p>Distribution of question types, difficulty levels, and audio types.</p>
+                </div>
+              </div>
+              <button type="button" class="lv-carousel-btn lv-carousel-prev" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button type="button" class="lv-carousel-btn lv-carousel-next" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+              </button>
             </div>
-            <!-- <img src="./asset/results_main.png" alt="Results Main" width="80%"> -->
-            <br><br><br>
-            <img src="./asset/results_type.png" alt="Results Type" width="80%">
+            <div class="lv-carousel-dots" role="tablist" aria-label="Slide selector">
+              <button type="button" class="lv-carousel-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: Video Distribution"></button>
+              <button type="button" class="lv-carousel-dot" role="tab" aria-selected="false" aria-label="Slide 2: Question Distribution"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-block">
+          <h2 class="title is-3 section-heading">Performance Across Tasks</h2>
+          <div class="tasks-figure-card">
+            <img src="./asset/results_type.png" alt="Performance Across Tasks">
           </div>
         </div>
 
       </div>
     </section>
 
-    <section class="section fade-in-up delay-3" id="BibTeX">
-      <div class="container is-max-desktop">
-        <h2 class="title is-4 has-text-centered" style="color: var(--theme-darker); margin-bottom:18px;">Cite LVOmniBench</h2>
-        <div class="box" style="background-color: var(--theme-lighter); border-left: 4px solid var(--theme-base); padding: 28px 26px 20px 26px; border-radius: 10px; box-shadow: none; max-width: 740px; margin: 0 auto;">
-          <pre style="background: transparent; color: var(--theme-darker); font-size: 1.06em; border: none; padding: 0; margin: 0; overflow-x:auto;"><code>
-@article{tao2026lvomnibench,
+    <section class="citation-section fade-in-up delay-3" id="BibTeX">
+      <div class="page-container">
+        <h2 class="title is-3 section-heading">Cite LVOmniBench</h2>
+        <div class="citation-card">
+          <div class="citation-header">
+            <button type="button" class="copy-btn" id="copy-bibtex-btn" aria-label="Copy BibTeX">
+              <i class="far fa-copy"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre><code id="bibtex-code">@article{tao2026lvomnibench,
   title={LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs},
   author={Tao, Keda and Zheng, Yuhua and Xu, Jia and Du, Wenjie and Shao, Kele and Wang, Hesong and Chen, Xueyi and Jin, Xin and Zhu, Junhan and Yu, Bohan and others},
   journal={arXiv preprint arXiv:2603.19217},
   year={2026}
-}
-</code></pre>
+}</code></pre>
         </div>
       </div>
     </section>
 
-    <footer class="footer fade-in-up delay-3" style="background-color: var(--theme-lighter); margin-top: 60px;">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content has-text-centered" style="color: var(--theme-darker);">
-            <p>
-              This website is adapted from <a href="https://nerfies.github.io/" style="color: var(--theme-dark); font-weight: bold;">Nerfies</a> and <a href="https://mmmu-benchmark.github.io/" style="color: var(--theme-dark); font-weight: bold;">MMMU</a>. <br>
-              Licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.
-            </p>
-          </div>
-        </div>
+    <footer class="site-footer fade-in-up delay-3">
+      <div class="page-container has-text-centered">
+        <p>
+          This website is adapted from <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a> and <a href="https://mmmu-benchmark.github.io/" target="_blank" rel="noopener noreferrer">MMMU</a>.<br>
+          Licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.
+        </p>
       </div>
     </footer>
 
