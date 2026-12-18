@@ -111,3 +111,11 @@ If you find our work helpful for your research, please consider citing our work.
 }
 ```
 
+## 📈 Hugging Face Downloads
+
+<p align="center">
+  <a href="https://huggingface.co/datasets/KD-TAO/LVOmniBench">
+    <img src="asset/hf_downloads.png" alt="LVOmniBench Hugging Face 30-Day Downloads" width="85%">
+  </a>
+</p>
+
